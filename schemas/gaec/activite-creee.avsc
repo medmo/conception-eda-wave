@@ -1,0 +1,63 @@
+{
+  "type": "record",
+  "name": "ActiviteCreee",
+  "namespace": "fr.ft.gaec.events",
+  "doc": "Émis lorsqu'une nouvelle activité a été créée avec succès dans le domaine gestion des activités.",
+  "fields": [
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'occurrence de cet événement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'événement en millisecondes depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service émetteur au format URI, ex: //gaec-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type sémantique complet de l'événement, ex: fr.ft.gaec.events.ActiviteCreee"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant de corrélation pour relier tous les événements d'une même chaîne de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "Identifiant de l'événement ou de la commande qui a causé cet événement (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Identifiant de trace distribué OpenTelemetry (nullable)"
+    },
+
+    {
+      "name": "activiteId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'activité créée, fourni par le service émetteur"
+    },
+    {
+      "name": "dateDebut",
+      "type": {"type": "int", "logicalType": "date"},
+      "doc": "Date de début de l'activité, exprimée en nombre de jours depuis 1970-01-01 (UTC)"
+    },
+    {
+      "name": "dateFin",
+      "type": {"type": "int", "logicalType": "date"},
+      "doc": "Date de fin de l'activité, exprimée en nombre de jours depuis 1970-01-01 (UTC)"
+    }
+
+  ]
+}

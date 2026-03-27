@@ -1,0 +1,88 @@
+{
+  "type": "record",
+  "name": "PaiementAccepte",
+  "namespace": "com.paiement.events",
+  "doc": "Émis lorsque la passerelle de paiement confirme l'autorisation d'une transaction financière liée à une commande.",
+  "fields": [
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'événement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'événement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service émetteur au format URI, ex: //paiement-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type sémantique de l'événement, ex: com.paiement.events.PaiementAccepte"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de corrélation pour relier les événements d'une même chaîne de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'événement ou commande qui a causé celui-ci (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribué OpenTelemetry (nullable)"
+    },
+
+    {
+      "name": "paiementId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique du paiement"
+    },
+    {
+      "name": "commandeId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant de la commande associée à ce paiement"
+    },
+    {
+      "name": "clientId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du client ayant effectué le paiement"
+    },
+    {
+      "name": "marchandId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du marchand destinataire du paiement"
+    },
+    {
+      "name": "montant",
+      "type": {"type": "bytes", "logicalType": "decimal", "precision": 18, "scale": 6},
+      "doc": "Montant du paiement avec précision décimale haute (precision=18, scale=6). Ne jamais utiliser float ou double pour des valeurs monétaires."
+    },
+    {
+      "name": "devise",
+      "type": "string",
+      "doc": "Code devise ISO 4217 du paiement (ex: EUR, USD, GBP)"
+    },
+    {
+      "name": "gatewayReference",
+      "type": "string",
+      "doc": "Référence unique de la transaction générée par le prestataire de paiement (PSP)"
+    },
+    {
+      "name": "gatewayId",
+      "type": "string",
+      "doc": "Identifiant du prestataire de paiement (PSP) ayant autorisé la transaction (ex: stripe, adyen)"
+    }
+
+  ]
+}

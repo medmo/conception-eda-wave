@@ -1,0 +1,81 @@
+{
+  "type": "record",
+  "name": "FormationCreee",
+  "namespace": "com.formations.events",
+  "doc": "Émis lorsqu'une formation est enregistrée pour un demandeur d'emploi.",
+  "fields": [
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'événement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'événement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "version",
+      "type": "int",
+      "default": 1,
+      "doc": "Version du schéma de l'événement"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service émetteur au format URI, ex: //formation-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Nom complet et qualifié de l'événement, ex: com.formations.events.FormationCreee"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de corrélation propagé depuis la requête entrante pour relier les événements d'une même chaîne"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'événement ou commande qui a causé celui-ci (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribué OpenTelemetry (nullable)"
+    },
+
+    {
+      "name": "formationId",
+      "type": "string",
+      "doc": "Identifiant unique de la formation (alphanumérique)"
+    },
+    {
+      "name": "dateDebut",
+      "type": {"type": "int", "logicalType": "date"},
+      "doc": "Date de début de la formation, exprimée en nombre de jours depuis 1970-01-01"
+    },
+    {
+      "name": "dateFin",
+      "type": {"type": "int", "logicalType": "date"},
+      "doc": "Date de fin de la formation, exprimée en nombre de jours depuis 1970-01-01"
+    },
+    {
+      "name": "idRci",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Identifiant RCI du demandeur d'emploi (suite numérique de 13 chiffres). Renseigné pendant la phase courante (idRcu est alors null). Null après migration vers idRcu."
+    },
+    {
+      "name": "idRcu",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Identifiant RCU du demandeur d'emploi (suite numérique de 13 chiffres). Null pendant la phase courante (idRci est alors renseigné). Renseigné après migration depuis idRci."
+    }
+
+  ]
+}

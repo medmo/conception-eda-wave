@@ -1,0 +1,109 @@
+{
+  "type": "record",
+  "name": "PaiementRefuse",
+  "namespace": "com.paiement.events",
+  "doc": "Émis lorsque la passerelle de paiement rejette une transaction financière, empêchant le règlement de la commande associée.",
+  "fields": [
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'événement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'événement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service émetteur au format URI, ex: //paiement-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type sémantique de l'événement, ex: com.paiement.events.PaiementRefuse"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de corrélation pour relier les événements d'une même chaîne de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'événement ou commande qui a causé celui-ci (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribué OpenTelemetry (nullable)"
+    },
+
+    {
+      "name": "paiementId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique du paiement refusé"
+    },
+    {
+      "name": "commandeId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant de la commande dont le paiement a été refusé"
+    },
+    {
+      "name": "clientId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du client dont le paiement a été refusé"
+    },
+    {
+      "name": "marchandId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du marchand concerné par le refus de paiement"
+    },
+    {
+      "name": "montant",
+      "type": {"type": "bytes", "logicalType": "decimal", "precision": 18, "scale": 6},
+      "doc": "Montant du paiement refusé avec précision décimale haute (precision=18, scale=6). Ne jamais utiliser float ou double pour des valeurs monétaires."
+    },
+    {
+      "name": "devise",
+      "type": "string",
+      "doc": "Code devise ISO 4217 du paiement refusé (ex: EUR, USD, GBP)"
+    },
+    {
+      "name": "motifRefus",
+      "type": {
+        "type": "enum",
+        "name": "MotifRefus",
+        "namespace": "com.paiement.events",
+        "doc": "Catégorie normalisée du motif de refus du paiement. UNKNOWN est la valeur par défaut pour la compatibilité forward.",
+        "symbols": [
+          "FONDS_INSUFFISANTS",
+          "CARTE_EXPIREE",
+          "FRAUDE_DETECTEE",
+          "CARTE_INVALIDE",
+          "PLAFOND_DEPASSE",
+          "UNKNOWN"
+        ],
+        "default": "UNKNOWN"
+      },
+      "default": "UNKNOWN",
+      "doc": "Motif métier normalisé du refus — catégorie lisible par les consommateurs (Notification, Fraude, Commande)"
+    },
+    {
+      "name": "codeRefusPSP",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Code technique brut retourné par le PSP (optionnel — peut être absent selon le prestataire). Ex: 'insufficient_funds', 'card_expired'."
+    },
+    {
+      "name": "gatewayId",
+      "type": "string",
+      "doc": "Identifiant du prestataire de paiement (PSP) ayant refusé la transaction (ex: stripe, adyen)"
+    }
+
+  ]
+}

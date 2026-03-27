@@ -1,0 +1,127 @@
+{
+  "type": "record",
+  "name": "{EventName}",
+  "namespace": "{com.entreprise.domaine.events}",
+  "doc": "{Description de l'événement — que s'est-il passé dans le domaine ?}",
+  "fields": [
+
+    // ── Enveloppe standard (conserver pour tout événement Kafka) ──────────────
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'événement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'événement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "version",
+      "type": "int",
+      "default": 1,
+      "doc": "Version du schéma de l'événement"
+    },
+
+    // ── Champs métier ─────────────────────────────────────────────────────────
+
+    // Exemple : identifiant numérique obligatoire
+    {
+      "name": "{entityId}",
+      "type": "long",
+      "doc": "Identifiant unique de {l'entité}"
+    },
+
+    // Exemple : identifiant alphanumérique obligatoire
+    {
+      "name": "{entityCode}",
+      "type": "string",
+      "doc": "Code de {l'entité}"
+    },
+
+    // Exemple : identifiant UUID obligatoire
+    {
+      "name": "{correlationId}",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "UUID v4 de {l'objet}"
+    },
+
+    // Exemple : date calendaire (sans heure)
+    {
+      "name": "{dateDebut}",
+      "type": {"type": "int", "logicalType": "date"},
+      "doc": "Date de début (nombre de jours depuis 1970-01-01)"
+    },
+
+    // Exemple : timestamp UTC (instant précis)
+    {
+      "name": "{createdAt}",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de création en ms UTC"
+    },
+
+    // Exemple : montant / valeur décimale
+    {
+      "name": "{amount}",
+      "type": {"type": "bytes", "logicalType": "decimal", "precision": 18, "scale": 6},
+      "doc": "Montant en {devise} (decimal precision=18, scale=6)"
+    },
+
+    // Exemple : champ texte optionnel
+    {
+      "name": "{description}",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Description optionnelle de {l'entité}"
+    },
+
+    // Exemple : champ string optionnel avec valeur par défaut non nulle
+    {
+      "name": "{currency}",
+      "type": ["string", "null"],
+      "default": "EUR",
+      "doc": "Code devise ISO-4217 (EUR par défaut)"
+    },
+
+    // Exemple : enum avec symbole catch-all
+    {
+      "name": "{status}",
+      "type": {
+        "type": "enum",
+        "name": "{StatusEnum}",
+        "namespace": "{com.entreprise.domaine}",
+        "doc": "Statuts possibles de {l'entité}",
+        "symbols": ["{VALEUR_A}", "{VALEUR_B}", "UNKNOWN"],
+        "default": "UNKNOWN"
+      },
+      "default": "{VALEUR_A}",
+      "doc": "Statut courant de {l'entité}"
+    },
+
+    // Exemple : liste (array)
+    {
+      "name": "{items}",
+      "type": {"type": "array", "items": "string"},
+      "default": [],
+      "doc": "Liste de {éléments}"
+    },
+
+    // Exemple : map clé/valeur dynamique
+    {
+      "name": "{metadata}",
+      "type": {"type": "map", "values": "string"},
+      "default": {},
+      "doc": "Métadonnées libres (clés et valeurs string)"
+    },
+
+    // Exemple : booléen
+    {
+      "name": "{isActive}",
+      "type": "boolean",
+      "default": true,
+      "doc": "Indique si {l'entité} est active"
+    }
+
+  ]
+}

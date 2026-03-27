@@ -1,0 +1,76 @@
+{
+  "type": "record",
+  "name": "CommandeRecue",
+  "namespace": "com.commande.events",
+  "doc": "Événement émis lorsqu'un client soumet une commande et qu'ORDER-SERVICE l'enregistre avec succès.",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'événement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'événement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service émetteur au format URI, ex: //order-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type sémantique de l'événement: com.commande.events.CommandeRecue"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de corrélation pour relier les événements d'une même chaîne de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'événement ou commande qui a causé celui-ci (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribué OpenTelemetry (nullable)"
+    },
+    {
+      "name": "orderId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de la commande"
+    },
+    {
+      "name": "customerId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du client qui a passé la commande"
+    },
+    {
+      "name": "totalAmount",
+      "type": {"type": "bytes", "logicalType": "decimal", "precision": 18, "scale": 6},
+      "doc": "Montant total de la commande (decimal precision=18, scale=6)"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "Code devise ISO 4217 (ex: EUR, USD)"
+    },
+    {
+      "name": "itemCount",
+      "type": "int",
+      "doc": "Nombre de lignes de produit dans la commande"
+    },
+    {
+      "name": "customerEmail",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Email du client pour les notifications (nullable si non disponible à ce stade)"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "type": "record",
+  "name": "GroupeCree",
+  "namespace": "com.groupe.events",
+  "doc": "Evenement emis lorsqu'un gestionnaire cree un nouveau groupe avec ses attributs initiaux.",
+  "fields": [
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'evenement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'evenement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service emetteur au format URI, ex: //groupe-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type semantique de l'evenement : com.groupe.events.GroupeCree"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de correlation pour relier les evenements d'une meme chaine de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'evenement ou commande qui a cause celui-ci (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribue OpenTelemetry (nullable)"
+    },
+
+    {
+      "name": "groupeId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique du groupe (UUID v4)"
+    },
+    {
+      "name": "libelle",
+      "type": "string",
+      "doc": "Libelle du groupe"
+    },
+    {
+      "name": "estGrandCompte",
+      "type": "boolean",
+      "doc": "Indique si le groupe est qualifie grand compte"
+    },
+    {
+      "name": "typeGroupe",
+      "type": {
+        "type": "enum",
+        "name": "TypeGroupe",
+        "namespace": "com.groupe",
+        "doc": "Type du groupe : national ou regional",
+        "symbols": ["NATIONAL", "REGIONAL", "UNKNOWN"],
+        "default": "UNKNOWN"
+      },
+      "doc": "Type du groupe (National ou Regional)"
+    },
+    {
+      "name": "statut",
+      "type": {
+        "type": "enum",
+        "name": "StatutGroupe",
+        "namespace": "com.groupe",
+        "doc": "Statut de publication du groupe",
+        "symbols": ["PUBLIE", "DEPUBLIE", "UNKNOWN"],
+        "default": "UNKNOWN"
+      },
+      "doc": "Statut de publication du groupe au moment de la creation"
+    },
+    {
+      "name": "parcoursFidelisation",
+      "type": {
+        "type": "enum",
+        "name": "ParcoursFidelisation",
+        "namespace": "com.groupe",
+        "doc": "Parcours de fidelisation du groupe",
+        "symbols": ["PROSPECT", "CLIENT", "CLIENT_FIDELE", "UNKNOWN"],
+        "default": "UNKNOWN"
+      },
+      "doc": "Parcours de fidelisation du groupe (Prospect, Client ou Client Fidele)"
+    }
+  ]
+}

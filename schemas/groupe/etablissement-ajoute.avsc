@@ -1,0 +1,57 @@
+{
+  "type": "record",
+  "name": "EtablissementAjoute",
+  "namespace": "com.groupe.events",
+  "doc": "Evenement emis lorsqu'un etablissement est rattache a un groupe existant.",
+  "fields": [
+
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'evenement (UUID v4)"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage de l'evenement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service emetteur au format URI, ex: //groupe-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type semantique de l'evenement : com.groupe.events.EtablissementAjoute"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de correlation pour relier les evenements d'une meme chaine de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'evenement ou commande qui a cause celui-ci (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribue OpenTelemetry (nullable)"
+    },
+
+    {
+      "name": "groupeId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du groupe auquel l'etablissement est rattache (UUID v4)"
+    },
+    {
+      "name": "etablissementId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant de l'etablissement rattache au groupe (UUID v4)"
+    }
+  ]
+}

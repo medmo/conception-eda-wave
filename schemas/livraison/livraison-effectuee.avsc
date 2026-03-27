@@ -1,0 +1,108 @@
+{
+  "type": "record",
+  "name": "LivraisonEffectuee",
+  "namespace": "com.livraison.events",
+  "doc": "Émis lorsqu'un livreur remet un colis au destinataire final et enregistre une preuve de remise valide (signature, photo, code OTP, dépôt autorisé).",
+  "fields": [
+
+    // ── Enveloppe standard (§1 eda_good_practice.md) ───────────────────────
+    {
+      "name": "eventId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de l'événement (UUID v4) — permet la déduplication côté consommateurs"
+    },
+    {
+      "name": "occurredAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Horodatage d'émission de l'événement en ms depuis 1970-01-01T00:00:00Z (UTC)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service émetteur au format URI — ex: //livraison-service"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "doc": "Type sémantique complet de l'événement — valeur fixe: com.livraison.events.LivraisonEffectuee"
+    },
+    {
+      "name": "correlationId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "ID de corrélation pour relier tous les événements d'une même chaîne de traitement"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "ID de l'événement LivraisonPriseEnCharge qui a causé cet événement (nullable)"
+    },
+    {
+      "name": "traceId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID de trace distribué OpenTelemetry propagé depuis l'application mobile du livreur (nullable)"
+    },
+
+    // ── Payload métier ─────────────────────────────────────────────────────
+    {
+      "name": "livraisonId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant unique de la livraison — sert de clé de partition Kafka"
+    },
+    {
+      "name": "commandeId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant de la commande associée — permet au domaine commandes de clôturer la commande"
+    },
+    {
+      "name": "colisId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du colis remis — une commande peut contenir plusieurs colis avec des cycles de vie indépendants"
+    },
+    {
+      "name": "livreurId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du livreur ayant effectué la remise physique du colis"
+    },
+    {
+      "name": "destinataireId",
+      "type": {"type": "string", "logicalType": "uuid"},
+      "doc": "Identifiant du destinataire ayant reçu le colis"
+    },
+    {
+      "name": "adresseLivraison",
+      "type": "string",
+      "doc": "Adresse effective de remise du colis (peut différer de l'adresse initiale si dépôt chez voisin ou point relais)"
+    },
+    {
+      "name": "livraisonEffectueeAt",
+      "type": {"type": "long", "logicalType": "timestamp-millis"},
+      "doc": "Instant exact de la remise physique en ms UTC — peut différer de occurredAt si l'émission est différée (ex: mode hors-ligne du livreur)"
+    },
+    {
+      "name": "typePreuveRemise",
+      "type": {
+        "type": "enum",
+        "name": "TypePreuveRemise",
+        "namespace": "com.livraison.events",
+        "doc": "Type de preuve de remise fournie lors de la livraison",
+        "symbols": ["SIGNATURE", "PHOTO", "CODE_OTP", "DEPOT_VOISIN", "DEPOT_POINT_RELAIS", "UNKNOWN"],
+        "default": "UNKNOWN"
+      },
+      "doc": "Type de preuve de remise utilisée pour valider la livraison"
+    },
+    {
+      "name": "preuveRemiseReference",
+      "type": "string",
+      "doc": "Référence ou URL de la preuve de remise (ex: identifiant de signature numérique, URL de photo horodatée, code OTP consommé)"
+    },
+    {
+      "name": "transporteurId",
+      "type": ["null", {"type": "string", "logicalType": "uuid"}],
+      "default": null,
+      "doc": "Identifiant du transporteur externe si distinct du livreur — null si livraison en flotte propre (nullable)"
+    }
+
+  ]
+}
